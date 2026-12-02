@@ -1,1 +1,1 @@
-window.JIRA_OVERDUE = {"date":"2026-12-01","issues":[73,78,83,88,93,98]};
+window.JIRA_OVERDUE = {"date":"2026-12-02","issues":[78,83,88,93,98]};
