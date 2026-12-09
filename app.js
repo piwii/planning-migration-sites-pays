@@ -17,7 +17,13 @@ const FIRST4 = DATA.slice(0,4);
 const releases = {};
 DATA.slice(4).forEach(s => { (releases[s.d[3]] ||= []).push(s); });
 const relDates = Object.keys(releases).sort();
-const groupedReleaseIssues = [271, 272, 275, 274, 273];
+const groupedReleaseIssues = {
+  "2026-12-03": 271,
+  "2026-12-14": 272,
+  "2026-12-24": 275,
+  "2027-01-04": 274,
+  "2027-01-15": 273
+};
 const jiraSnapshot = window.JIRA_OVERDUE;
 const overdueIssues = new Set(jiraSnapshot?.issues);
 const jiraSnapshotLabel = document.getElementById("jira-snapshot");
@@ -32,7 +38,7 @@ if (jiraSnapshot) {
 
 function overdueIssue(site, step, index) {
   if (step === 3 && index >= FIRST4.length) {
-    const issue = groupedReleaseIssues[relDates.indexOf(site.d[3])];
+    const issue = groupedReleaseIssues[site.d[3]];
     return overdueIssues.has(issue) ? issue : undefined;
   }
   const offsets = [[0], [2, 1], [3], [4]];
@@ -111,7 +117,7 @@ function render(){
     if (relFilter && relFilter !== "first" && (idx < 4 || s.d[3] !== relFilter)) return false;
     if (who && ![0,1,2,3].some(i => owner(s,i)===who)) return false;
     return true;
-  });
+  }).sort((a, b) => a.d[3].localeCompare(b.d[3]));
   let html = "", lastGroup = null;
   rows.forEach(s => {
     const idx = DATA.indexOf(s);
