@@ -20,7 +20,7 @@ const relDates = Object.keys(releases).sort();
 const groupedReleaseIssues = {
   "2026-12-03": 271,
   "2026-12-14": 272,
-  "2026-12-24": 275,
+  "2026-12-28": 275,
   "2027-01-04": 274,
   "2027-01-15": 273
 };
@@ -39,6 +39,10 @@ if (jiraSnapshot) {
 function overdueIssue(site, step, index) {
   if (step === 3 && index >= FIRST4.length) {
     const issue = groupedReleaseIssues[site.d[3]];
+    return overdueIssues.has(issue) ? issue : undefined;
+  }
+  if (site.issues) {
+    const issue = site.issues[step];
     return overdueIssues.has(issue) ? issue : undefined;
   }
   const offsets = [[0], [2, 1], [3], [4]];
@@ -136,7 +140,7 @@ function render(){
       const delay = issue ? `<a class="late-label" href="https://bynativ.atlassian.net/browse/MGDSP-${issue}" target="_blank" rel="noopener" aria-label="En retard dans Jira, MGDSP-${issue}">En retard</a>` : "";
       return `<td class="${cls.join(" ")}">${fmt(d)}${person}${delay}</td>`;
     }).join("");
-    html += `<tr><td class="site">${esc(s.s)}${s.unscheduled ? "<small class=outside>Hors planning de contribution fourni</small>" : ""}</td>${cells}<td><a class="jira" href="${jiraUrl(s)}" target="_blank" rel="noopener">MGDSP-${s.k}…${s.k+4}</a></td></tr>`;
+    html += `<tr><td class="site">${esc(s.s)}${s.unscheduled ? "<small class=outside>Hors planning de contribution fourni</small>" : ""}</td>${cells}<td><a class="jira" href="${jiraUrl(s)}" target="_blank" rel="noopener">${s.issues ? s.issues.map(issue => "MGDSP-" + issue).join(", ") : `MGDSP-${s.k}…${s.k+4}`}</a></td></tr>`;
   });
   document.getElementById("rows").innerHTML = html || `<tr><td colspan="6" class="empty">Aucun site ne correspond à ces filtres.</td></tr>`;
   document.getElementById("count").textContent = rows.length + " site" + (rows.length>1?"s":"") + " affiché" + (rows.length>1?"s":"");
