@@ -20,8 +20,8 @@ const relDates = Object.keys(releases).sort();
 const groupedReleaseIssues = {
   "2026-12-03": 271,
   "2026-12-14": 272,
-  "2026-12-28": 275,
-  "2027-01-04": 274,
+  "2027-01-04": 275,
+  "2027-01-11": 274,
   "2027-01-15": 273
 };
 const jiraSnapshot = window.JIRA_OVERDUE;
