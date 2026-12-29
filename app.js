@@ -25,9 +25,12 @@ const groupedReleaseIssues = {
   "2027-01-15": 273
 };
 const jiraSnapshot = window.JIRA_OVERDUE;
-const overdueIssues = new Set(jiraSnapshot?.issues);
+const snapshotIsCurrent = jiraSnapshot?.date === TODAY;
+const overdueIssues = new Set(snapshotIsCurrent ? jiraSnapshot.issues : []);
 const jiraSnapshotLabel = document.getElementById("jira-snapshot");
-if (jiraSnapshot) {
+if (jiraSnapshot && !snapshotIsCurrent) {
+  jiraSnapshotLabel.textContent = "Relevé Jira du " + jiraSnapshot.date + " périmé : badges de retard masqués, consulter Jira pour les statuts actuels.";
+} else if (jiraSnapshot) {
   const count = overdueIssues.size;
   const overdueLabel = count > 1 ? count + " tâches en retard" : count + " tâche en retard";
   jiraSnapshotLabel.textContent = overdueLabel + " · Statuts Jira relevés le " +
